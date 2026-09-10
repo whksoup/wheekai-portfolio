@@ -39,7 +39,7 @@ export default function Home() {
   const headingTopic = hasCustomSlugs ? matchedProjects[0].slug : null;
 
   const categoryHeaders: Record<string, string> = {
-    spatial: "Spatial Computing",
+    spatial: "UX Design",
     product: "Product Design",
     art: "Speculative / Concept Design",
   };
@@ -108,14 +108,6 @@ export default function Home() {
           "He Kai is currently freelancing as an AR simulation/hardware dev at a research center, and designing museum experiences for ArtScience Museum SG. He has had previous working experiences at NOK (Next of Kin) Design Studio, LEGO and The Interactive Materials Lab. "
         }
         align="right"
-      />
-      <Intro
-        marginBottom="mb-48"
-        subtitle="Introduction"
-        text={
-          "He Kai is currently freelancing as an AR simulation/hardware dev at a research center, and working with LEGO designing phygital experiences. He has had previous working experiences at NOK (Next of Kin) Design Studio and The Interactive Materials Lab. "
-        }
-        align="left"
       />
 
       <CurrentlyWorkingOn
