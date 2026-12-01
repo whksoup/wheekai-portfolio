@@ -17,8 +17,8 @@ mkdir "%PORTFOLIO_WORK%\files" || goto help
 set "PORTFOLIO_ZIP=%PORTFOLIO_WORK%\release.zip"
 set "PORTFOLIO_STAGE=%PORTFOLIO_WORK%\files"
 echo Downloading the 2 December 2026 portfolio for first use...
-curl.exe --fail --location --retry 2 --output "%PORTFOLIO_ZIP%" "https://github.com/whksoup/wheekai-portfolio/releases/download/localhost-2026-12-02/portfolio-localhost-windows-x64.zip" || goto help
-powershell.exe -NoLogo -NoProfile -NonInteractive -Command "if ((Get-FileHash -LiteralPath $env:PORTFOLIO_ZIP -Algorithm SHA256 -ErrorAction Stop).Hash -ne $env:PORTFOLIO_DIGEST) { Write-Error 'The download checksum does not match this release.'; exit 1 }" || goto help
+curl.exe --fail --location --retry 2 --output "%PORTFOLIO_ZIP%" "https://github.com/whksoup/wheekai-portfolio/releases/download/localhost-2026-12-02.1/portfolio-localhost-windows-x64.zip" || goto help
+powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$sha = [Security.Cryptography.SHA256]::Create(); $stream = [IO.File]::OpenRead($env:PORTFOLIO_ZIP); try { $actual = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-',''); if ($actual -ne $env:PORTFOLIO_DIGEST) { throw 'The download checksum does not match this release.' } } finally { $stream.Dispose(); $sha.Dispose() }" || goto help
 tar.exe -xf "%PORTFOLIO_ZIP%" -C "%PORTFOLIO_STAGE%" || goto help
 if not exist "%PORTFOLIO_STAGE%\site\present\intro\index.html" goto help
 if not exist "%PORTFOLIO_STAGE%\runtime\node.exe" goto help
@@ -34,6 +34,6 @@ exit /b 0
 :help
 echo Download portfolio-localhost-windows-x64.zip from the release below.
 echo Extract All, then double-click Start Portfolio.bat in the extracted folder.
-echo https://github.com/whksoup/wheekai-portfolio/releases/tag/localhost-2026-12-02
+echo https://github.com/whksoup/wheekai-portfolio/releases/tag/localhost-2026-12-02.1
 pause
 exit /b 1

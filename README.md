@@ -2,7 +2,7 @@
 
 ## Run the presentation on Windows
 
-1. Download the **Windows x64 ZIP** from the [2 December 2026 release](https://github.com/whksoup/wheekai-portfolio/releases/tag/localhost-2026-12-02).
+1. Download the **Windows x64 ZIP** from the [2 December 2026 release](https://github.com/whksoup/wheekai-portfolio/releases/tag/localhost-2026-12-02.1).
 2. Right-click `portfolio-localhost-windows-x64.zip`, select **Extract All**, and open the extracted folder.
 3. Double-click **Start Portfolio.bat**. Your default browser opens the introduction. Keep the terminal window open while presenting. Close it to stop the server.
 
